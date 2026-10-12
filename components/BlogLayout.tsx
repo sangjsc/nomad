@@ -6,6 +6,7 @@ import { Calendar, User, ArrowLeft, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { BlogPost, BlogPostSummary } from "@/lib/blog"
 import { getPostServiceArea } from "@/lib/blog-utils"
+import { getBlogOgImageUrl } from "@/lib/blog-og"
 import { ADDITIONAL_FEE_POLICY, CONSULTATION_HOURS, PHONE_TEL } from "@/lib/site"
 
 interface BlogLayoutProps {
@@ -41,7 +42,7 @@ export default function BlogLayout({ post, relatedPosts = [], children }: BlogLa
       "@type": "WebPage",
       "@id": `https://www.nomadthai.kr/blog/${post.slug}`,
     },
-    image: "https://www.nomadthai.kr/og/home",
+    image: getBlogOgImageUrl(post.slug),
     url: `https://www.nomadthai.kr/blog/${post.slug}`,
   }
 

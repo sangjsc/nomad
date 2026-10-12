@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import { MDXRemote } from "next-mdx-remote/rsc"
 import BlogLayout from "@/components/BlogLayout"
 import { getPostData, getAllPostSlugs, getPostLastModified, getRelatedPosts } from "@/lib/blog"
+import { getBlogOgImageUrl } from "@/lib/blog-og"
 import type { Metadata } from "next"
 
 interface BlogPostPageProps {
@@ -44,13 +45,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       modifiedTime,
       authors: [post.author || "노마드출장마사지"],
       tags: post.tags,
-      images: ["https://www.nomadthai.kr/og/home"],
+      images: [{ url: getBlogOgImageUrl(post.slug), width: 1200, height: 630, type: "image/png", alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt || `${post.title} | 노마드출장마사지 이용 안내`,
-      images: ["https://www.nomadthai.kr/og/home"],
+      images: [{ url: getBlogOgImageUrl(post.slug), alt: post.title }],
     },
     other: {
       "article:published_time": post.date,
