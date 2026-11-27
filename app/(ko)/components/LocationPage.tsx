@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { englishAreaPath } from '@/lib/languages'
 import { ADDITIONAL_FEE_POLICY, KAKAO_CHAT_URL, PAYMENT_POLICY, PHONE_DISPLAY, PHONE_TEL, PRIMARY_SERVICE_AREAS, SERVICE_AREAS, SERVICE_COURSES, SITE_NAME, SITE_URL } from '@/lib/site'
 
 const themes = {
@@ -123,6 +124,7 @@ interface LocationPageProps {
   cityEn: string
   heroTitle?: string
   description: string
+  pricingNote?: string
   areas: string[]
   intro: React.ReactNode
   serviceDescription: React.ReactNode
@@ -143,6 +145,7 @@ export default function LocationPage({
   cityEn,
   heroTitle,
   description,
+  pricingNote,
   areas,
   intro,
   serviceDescription,
@@ -177,6 +180,7 @@ export default function LocationPage({
   ],
 }: LocationPageProps) {
   const currentTheme = themes[theme] || themes.rose
+  const englishPath = englishAreaPath(cityEn)
   const startingCourse = SERVICE_COURSES[0]
   const startingPrice = startingCourse.prices[0]
   const pageUrl = `${SITE_URL}/${cityEn}`
@@ -397,6 +401,16 @@ export default function LocationPage({
                   </a>
                 </div>
                 <p className="mt-3 text-center text-xs sm:text-sm text-gray-600 lg:text-left">{ADDITIONAL_FEE_POLICY}</p>
+                {englishPath && (
+                  <Link
+                    href={englishPath}
+                    hrefLang="en"
+                    lang="en"
+                    className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-slate-700 underline underline-offset-4"
+                  >
+                    English booking guide
+                  </Link>
+                )}
               </div>
 
               <div className="order-2 w-full lg:col-span-5">
@@ -686,6 +700,7 @@ export default function LocationPage({
               <p className={`mt-4 text-sm sm:text-base font-semibold ${currentTheme.lightText}`}>
                 {ADDITIONAL_FEE_POLICY} · {PAYMENT_POLICY}
               </p>
+              {pricingNote && <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-700 sm:text-base">{pricingNote}</p>}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-10">

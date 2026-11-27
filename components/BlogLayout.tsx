@@ -142,6 +142,11 @@ export default function BlogLayout({ post, relatedPosts = [], children }: BlogLa
                     <p className="font-semibold text-slate-900">{matchedArea.name} 예약·가격 안내</p>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{CONSULTATION_HOURS} 상담 · {ADDITIONAL_FEE_POLICY} · 이용 후 100% 후불 결제</p>
                     <div className="mt-3 flex flex-wrap gap-2">
+                      {matchedArea.slug === "icheon" && (
+                        <Link href="/icheon" className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-rose-700 underline underline-offset-4">
+                          이천 출장마사지 예약 안내
+                        </Link>
+                      )}
                       <Link href={`/${matchedArea.slug}#services`} className="inline-flex min-h-11 items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-rose-700 underline underline-offset-4">
                         {matchedArea.name} 코스·가격표
                       </Link>

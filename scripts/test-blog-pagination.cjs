@@ -73,7 +73,7 @@ const BlogPageClient = () => null
 const routes = [undefined, 'official', 'regional', 'info'].map((category) => ({
   category,
   basePath: category ? `/blog/${category}` : '/blog',
-  file: category ? `app/blog/${category}/page/[page]/page.tsx` : 'app/blog/page/[page]/page.tsx',
+  file: category ? `app/(ko)/blog/${category}/page/[page]/page.tsx` : 'app/(ko)/blog/page/[page]/page.tsx',
 }))
 
 function loadRoute(route) {

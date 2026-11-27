@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
-import Script from "next/script"
 import Header from "@/components/Header"
 import MobileBottomNav from "@/components/MobileBottomNav"
-import ContactConversionTracker from "@/components/ContactConversionTracker"
+import SiteAnalytics from "@/components/SiteAnalytics"
 import SiteTrustBar from "@/components/SiteTrustBar"
 import {
   CONSULTATION_HOURS,
@@ -12,7 +11,7 @@ import {
   SITE_URL,
   schemaAreaServed,
 } from "@/lib/site"
-import "./globals.css"
+import "../globals.css"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -158,23 +157,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-KV1DS4S3MR"
-          strategy="afterInteractive"
-        />
-        <Script
-          id="gtag-base"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-KV1DS4S3MR');
-            `,
-          }}
-        />
-        <ContactConversionTracker />
+        <SiteAnalytics />
         <Header />
         <div className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0" data-consultation-hours={CONSULTATION_HOURS}>
           {children}

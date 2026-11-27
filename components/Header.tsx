@@ -122,6 +122,10 @@ export default function Header() {
               </Link>
             </nav>
 
+            <Link href="/en" hrefLang="en" lang="en" className="inline-flex min-h-11 shrink-0 items-center rounded-full px-2 text-sm font-semibold text-slate-700 hover:underline">
+              English
+            </Link>
+
             <div className="hidden md:block">
               <Button asChild className="rounded-full bg-gradient-to-r from-rose-500 to-rose-600 px-6 py-3 font-semibold text-white shadow-lg hover:from-rose-600 hover:to-rose-700">
                 <a href={PHONE_TEL}><Phone className="mr-2 h-4 w-4" />전화 상담</a>

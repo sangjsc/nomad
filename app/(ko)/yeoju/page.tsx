@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/languages";
 import LocationPage from "../components/LocationPage";
 
+const title = "여주 출장마사지·홈타이 | 타이 7만원부터, 후불제";
+const description = "여주 도심과 가남읍·점동면의 집과 숙소로 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 후불 결제. 주말 당일 예약도 상담합니다.";
+
 export const metadata: Metadata = {
-  title: "여주출장마사지 | 경기도 여주시 홈타이 예약 안내 | 오후 7시~오전 4시",
-  description: "여주출장마사지·홈타이, 여흥·중앙·오학동부터 가남읍까지 직접 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없는 후불 결제. 오후 7시~오전 4시 상담.",
+  title,
+  description,
   openGraph: {
-    title: "여주출장마사지 | 경기도 여주시 홈타이 예약 안내 | 노마드출장마사지",
-    description: "여주출장마사지·홈타이, 여흥·중앙·오학동부터 가남읍까지 직접 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없는 후불 결제. 오후 7시~오전 4시 상담.",
+    title,
+    description,
     url: "https://www.nomadthai.kr/yeoju",
     type: "website",
     locale: "ko_KR",
@@ -22,13 +26,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "여주출장마사지 | 노마드출장마사지",
-    description: "여주출장마사지·홈타이, 여흥·중앙·오학동부터 가남읍까지 직접 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없는 후불 결제. 오후 7시~오전 4시 상담.",
+    title,
+    description,
     images: ["/og/yeoju"],
   },
-  alternates: {
-    canonical: "https://www.nomadthai.kr/yeoju",
-  },
+  alternates: languageAlternates("/yeoju"),
 };
 
 export default function YeojuPage() {
@@ -44,6 +46,7 @@ export default function YeojuPage() {
         { src: '/images/location-5.jpg', title: '후불 결제', desc: '예약금 없이 서비스 후 현장 결제', gradient: 'from-purple-200/80 via-pink-200/70 to-rose-200/60' },
       ]}
       description="여주 도심부터 가남읍·점동면까지 찾아가는 출장마사지. 타이 60분 7만원부터 아로마·스웨디시까지, 출장·주차·야간 추가비 없이 이용 후 현장에서 결제합니다."
+      pricingNote="가남읍·점동면도 아래와 같은 요금으로 방문합니다. 주말 당일 예약은 상담 후 가능한 방문 시간을 확정합니다."
       areas={["여흥동", "중앙동", "오학동", "가남읍", "점동면", "세종대왕면", "흥천면", "금사면", "산북면", "대신면", "북내면", "강천면"]}
       latitude="37.297809"
       longitude="127.637352"

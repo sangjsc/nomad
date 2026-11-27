@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/languages";
 import LocationPage from "../components/LocationPage";
 
+const title = "경기도 광주시 출장마사지·홈타이 | 타이 7만원부터, 후불제";
+const description = "경기도 광주시 오포·초월·곤지암의 집과 숙소로 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 후불 결제. 오후 7시~오전 4시 상담.";
+
 export const metadata: Metadata = {
-  title: "경기도 광주출장마사지 | 광주시 홈타이 예약 안내 | 오후 7시~오전 4시",
-  description: "경기도 광주 출장마사지·홈타이, 오포·초월·곤지암 등 집과 숙소로 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 후불 결제. 오후 7시~오전 4시 상담.",
+  title,
+  description,
   openGraph: {
-    title: "경기도 광주출장마사지 | 광주시 홈타이 예약 안내 | 노마드출장마사지",
-    description: "경기도 광주 출장마사지·홈타이, 오포·초월·곤지암 등 집과 숙소로 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 후불 결제. 오후 7시~오전 4시 상담.",
+    title,
+    description,
     url: "https://www.nomadthai.kr/gwangju",
     type: "website",
     locale: "ko_KR",
@@ -22,13 +26,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "경기도 광주출장마사지 | 노마드출장마사지",
-    description: "경기도 광주 출장마사지·홈타이, 오포·초월·곤지암 등 집과 숙소로 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 후불 결제. 오후 7시~오전 4시 상담.",
+    title,
+    description,
     images: ["/og/gwangju"],
   },
-  alternates: {
-    canonical: "https://www.nomadthai.kr/gwangju",
-  },
+  alternates: languageAlternates("/gwangju"),
 };
 
 export default function GwangjuPage() {
@@ -36,7 +38,7 @@ export default function GwangjuPage() {
     <LocationPage
       city="광주"
       cityEn="gwangju"
-      heroTitle="경기도 광주 출장마사지"
+      heroTitle="경기도 광주시 출장마사지·홈타이"
       theme="purple"
       heroImage="/images/location-5.jpg"
       teamImages={[
@@ -44,7 +46,7 @@ export default function GwangjuPage() {
         { src: '/images/location-7.jpg', title: '마사지 코스', desc: '타이·아로마·스웨디시 60·90·120분', gradient: 'from-pink-200/80 via-rose-200/70 to-purple-200/60' },
         { src: '/images/location-8.jpg', title: '후불 결제', desc: '예약금 없이 서비스 후 현장 결제', gradient: 'from-purple-200/80 via-pink-200/70 to-rose-200/60' },
       ]}
-      description="경기도 광주시의 집과 숙소로 찾아가는 타이·아로마·스웨디시 마사지. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 서비스를 받은 뒤 결제합니다."
+      description="경기도 광주시 오포1·2동, 초월읍, 곤지암읍의 집과 외부 방문객 출입이 허용된 숙소로 방문합니다. 타이 60분 7만원부터이며, 서비스가 끝난 뒤 결제합니다."
       areas={["경안동", "쌍령동", "송정동", "탄벌동", "광남1동", "광남2동", "오포1동", "오포2동", "신현동", "능평동", "초월읍", "곤지암읍", "도척면", "퇴촌면", "남종면", "남한산성면"]}
       latitude="37.429084"
       longitude="127.255189"

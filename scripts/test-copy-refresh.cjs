@@ -5,6 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const matter = require('gray-matter')
 const project = path.resolve(__dirname, '..')
+const koreanRoutes = path.join(project, 'app', '(ko)')
 const rendered = path.join(project, '.next/server/app')
 const backup = process.argv[2] && path.resolve(process.argv[2])
 const read = (file) => fs.readFileSync(file, 'utf8')
@@ -61,13 +62,14 @@ assert.ok(noScripts(home).includes('data-cta-location="home_hero"'), 'Homepage p
 assert.ok(/<a\b[^>]*href="#services"[^>]*data-analytics-event="price_table_click"/.test(home), 'Price shortcut tracking preserved')
 
 let regions = 0
-for (const entry of fs.readdirSync(path.join(project, 'app'), { withFileTypes: true })) {
-  const sourceFile = path.join(project, 'app', entry.name, 'page.tsx')
+for (const entry of fs.readdirSync(koreanRoutes, { withFileTypes: true })) {
+  const sourceFile = path.join(koreanRoutes, entry.name, 'page.tsx')
   if (!entry.isDirectory() || !fs.existsSync(sourceFile)) continue
   const source = read(sourceFile)
   if (!source.includes('<LocationPage')) continue
   regions += 1
-  assert.equal(sitemapDates.get(`https://www.nomadthai.kr/${entry.name}`), '2026-10-09', `${entry.name}: actual sitemap copy revision`)
+  const revisionDate = ['icheon', 'yeoju', 'gwangju'].includes(entry.name) ? '2026-11-27' : '2026-10-09'
+  assert.equal(sitemapDates.get(`https://www.nomadthai.kr/${entry.name}`), revisionDate, `${entry.name}: actual sitemap copy revision`)
   const html = read(path.join(rendered, `${entry.name}.html`))
   const body = text(html)
   assert.ok(!rejected.test(noScripts(html)), `${entry.name}: rejected copy and metadata`)

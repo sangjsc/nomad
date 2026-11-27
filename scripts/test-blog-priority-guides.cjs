@@ -116,7 +116,7 @@ test('all six guide destinations are published regional articles for their named
 
 test('six article price links target the existing rendered regional price tables', () => {
   for (const city of ['icheon', 'yeoju']) {
-    const RegionPage = loadTypeScript(`app/${city}/page.tsx`, renderOverrides).default
+    const RegionPage = loadTypeScript(`app/(ko)/${city}/page.tsx`, renderOverrides).default
     const regionHtml = withoutScripts(renderToStaticMarkup(React.createElement(RegionPage)))
     assert.equal((regionHtml.match(/id="services"/g) || []).length, 1, city)
     const services = regionHtml.match(/<section\b[^>]*id="services"[^>]*>[\s\S]*?<\/section>/)?.[0]

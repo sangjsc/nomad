@@ -130,7 +130,7 @@ function main() {
   if (process.argv.includes('--self-test')) return
   const sitemap = fs.readFileSync(path.join(rendered, 'sitemap.xml.body'), 'utf8')
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => decodeEntities(match[1]))
-  assert.equal(urls.length, 100, 'Expected the current 100 published sitemap pages')
+  assert.equal(urls.length, 104, 'Expected 100 Korean and 4 English sitemap pages')
   assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs')
   const origin = new URL(urls[0]).origin
   const manifest = JSON.parse(fs.readFileSync(path.join(built, 'routes-manifest.json'), 'utf8'))

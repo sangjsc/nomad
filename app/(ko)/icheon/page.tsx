@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languageAlternates } from "@/lib/languages";
 import Link from "next/link";
 import LocationPage from "../components/LocationPage";
 import { SERVICE_INFORMATION_UPDATED } from "@/lib/site";
@@ -28,9 +29,7 @@ export const metadata: Metadata = {
     description: "이천출장마사지·홈타이, 집과 숙소로 직접 방문합니다. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 서비스 후 현장 결제. 오후 7시~오전 4시 상담.",
     images: ["/og/icheon"],
   },
-  alternates: {
-    canonical: "https://www.nomadthai.kr/icheon",
-  },
+  alternates: languageAlternates("/icheon"),
 };
 
 export default function IcheonPage() {
@@ -46,7 +45,7 @@ export default function IcheonPage() {
         { src: '/images/location-9.jpg', title: '마사지 코스', desc: '타이·아로마·스웨디시 60·90·120분', gradient: 'from-pink-200/80 via-rose-200/70 to-purple-200/60' },
         { src: '/images/location-1.jpg', title: '후불 결제', desc: '예약금 없이 서비스 후 현장 결제', gradient: 'from-purple-200/80 via-pink-200/70 to-rose-200/60' },
       ]}
-      description="이천의 집과 숙소에서 즐기는 타이·아로마·스웨디시 마사지. 타이 60분 7만원부터, 출장·주차·야간 추가비 없이 서비스가 끝난 뒤 결제합니다."
+      description="이천역·부발역 인근 오피스텔과 외부 방문객 출입이 허용된 숙소로 방문합니다. 예약 상담에서 도로명 주소와 건물명, 공동현관 출입 방법을 확인합니다."
       areas={["중리동", "창전동", "증포동", "관고동", "부발읍", "장호원읍", "마장면", "신둔면", "백사면", "호법면", "대월면", "모가면", "설성면", "율면"]}
       latitude="37.27221"
       longitude="127.43513"

@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const project = path.resolve(__dirname, '..')
-const app = path.join(project, 'app')
+const app = path.join(project, 'app', '(ko)')
 const rendered = path.join(project, '.next', 'server', 'app')
 const text = (html) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim()
 let checked = 0

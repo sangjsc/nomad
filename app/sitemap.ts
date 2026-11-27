@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { ENGLISH_AREA_SLUGS } from "@/lib/languages"
 import {
   BLOG_POSTS_PER_PAGE,
   getAllPostsPageCount,
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Actual copy revision for the home, region and service-information pages.
   // Business-fact verification dates and original article dates stay separate.
   const copyModifiedDate = "2026-10-09"
+  const localizedPagesModifiedDate = "2026-11-27"
   const releaseDate = new Date(`${SEO_RELEASE_DATE}T00:00:00+09:00`)
   const posts = getSortedPostsData()
   const latestPostUpdate = (category?: string) => new Date(Math.max(
@@ -33,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const locationUrls: MetadataRoute.Sitemap = SERVICE_AREAS.map((area) => ({
     url: `${SITE_URL}/${area.slug}`,
-    lastModified: copyModifiedDate,
+    lastModified: ENGLISH_AREA_SLUGS.some((slug) => slug === area.slug) ? localizedPagesModifiedDate : copyModifiedDate,
   }))
 
   const blogListUrls: MetadataRoute.Sitemap = [
@@ -58,6 +60,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: SITE_URL, lastModified: copyModifiedDate },
+    { url: `${SITE_URL}/en`, lastModified: localizedPagesModifiedDate },
+    ...ENGLISH_AREA_SLUGS.map((area) => ({ url: `${SITE_URL}/en/${area}`, lastModified: localizedPagesModifiedDate })),
     { url: `${SITE_URL}/service-areas`, lastModified: copyModifiedDate },
     { url: `${SITE_URL}/about`, lastModified: copyModifiedDate },
     { url: `${SITE_URL}/contact`, lastModified: copyModifiedDate },
